@@ -14,7 +14,7 @@ function shouldIncludeRecord(record) {
   if (record.type !== 'assistant') return false;
   if (record.isMeta === true) return false;
   if (record.isSidechain === true) return false;
-  if (!record.usage || typeof record.usage !== 'object') return false;
+  if (!record.message || !record.message.usage || typeof record.message.usage !== 'object') return false;
   return true;
 }
 

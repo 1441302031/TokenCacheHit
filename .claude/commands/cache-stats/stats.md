@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Write, Grep, Glob
 </objective>
 
 <execution_context>
-@H:/EasyProject/bin/cache-stats.js
+@../../bin/cache-stats.js
 </execution_context>
 
 <process>
@@ -26,13 +26,13 @@ allowed-tools: Bash, Read, Write, Grep, Glob
 
 2. 构建命令：
 ```bash
-node "H:/EasyProject/bin/cache-stats.js" [提取的参数]
+node "bin/cache-stats.js" [提取的参数]
 ```
 
 3. 执行并输出结果。
 
 4. 如果用户没有提供参数，直接运行（自动概览模式）：
 ```bash
-node "H:/EasyProject/bin/cache-stats.js"
+node "bin/cache-stats.js"
 ```
 </process>

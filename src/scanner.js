@@ -81,7 +81,7 @@ async function* scanProjects(options = {}) {
       if (!shouldIncludeRecord(record.data)) continue;
       yield {
         ...record.data,
-        _tokens: extractTokens(record.data.usage),
+        _tokens: extractTokens(record.data.message.usage),
         _file: record.file,
         _line: record.line,
         _decodedProject: projectName,
