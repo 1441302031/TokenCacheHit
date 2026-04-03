@@ -22,7 +22,9 @@
   1. User can run the tool and it successfully reads all JSONL files under `~/.claude/projects/` without crashing on malformed lines
   2. User gets accurate cache token values (cache_read_input_tokens, cache_creation_input_tokens, input_tokens, output_tokens) extracted from assistant records, with null fields safely handled as 0
   3. User sees statistics based only on main conversation records, with sidechain and meta records correctly filtered out
-**Plans**: TBD
+**Plans**: 2 plans
+- [ ] 01-data-parsing-engine-01-PLAN.md — FileReader + Filter 模块（流式读取 + 安全字段提取）
+- [ ] 01-data-parsing-engine-02-PLAN.md — Scanner 模块（目录发现 + 记录组合管道）
 
 ### Phase 2: Analysis & Storage
 **Goal**: 用户可以按项目、日期、模型筛选数据并查看缓存命中率和成本节省
@@ -63,7 +65,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Parsing Engine | 0/0 | Not started | - |
+| 1. Data Parsing Engine | 0/2 | Not started | - |
 | 2. Analysis & Storage | 0/0 | Not started | - |
 | 3. Output & CLI | 0/0 | Not started | - |
 | 4. Skill Integration | 0/0 | Not started | - |
