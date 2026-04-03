@@ -1,0 +1,5 @@
+{"type":"user","content":"hello"}
+{"type":"assistant","message":{"model":"claude-sonnet-4-20250514","created_at":1712102400},"usage":{"cache_read_input_tokens":5000,"cache_creation_input_tokens":0,"input_tokens":2000,"output_tokens":1000}}
+{"type":"assistant","message":{"model":"claude-sonnet-4-20250514","created_at":1712102500},"usage":{"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"input_tokens":3000,"output_tokens":500}}
+{"type":"assistant","isSidechain":true,"message":{"model":"claude-sonnet-4-20250514"},"usage":{"cache_read_input_tokens":100,"input_tokens":100,"output_tokens":100}}
+{"type":"assistant","message":{"model":"claude-opus-4-20250514","created_at":1712102600},"usage":{"cache_read_input_tokens":8000,"cache_creation_input_tokens":0,"input_tokens":1000,"output_tokens":2000}}

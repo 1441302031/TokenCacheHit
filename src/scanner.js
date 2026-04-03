@@ -7,6 +7,28 @@ const { readJsonl } = require('./reader');
 const { shouldIncludeRecord, extractTokens } = require('./filter');
 
 /**
+ * Decode the project name from sessions-index.json if available.
+ * Pitfall 3: directory names may be hashed, so read originalPath from sessions-index.json.
+ * Pitfall 11: sessions-index.json may not exist; fallback to directory basename.
+ *
+ * @param {string} dirPath - project directory path
+ * @returns {Promise<string>} decoded project name
+ */
+async function getProjectName(dirPath) {
+  try {
+    const indexPath = path.join(dirPath, 'sessions-index.json');
+    const raw = await fs.promises.readFile(indexPath, 'utf-8');
+    const data = JSON.parse(raw);
+    if (data && data.originalPath) {
+      return path.basename(data.originalPath);
+    }
+  } catch {
+    // File not found or parse error — fallback to directory basename
+  }
+  return path.basename(dirPath);
+}
+
+/**
  * 发现指定目录下所有子目录中的 JSONL 文件。
  *
  * @param {string} projectsDir - 项目根目录路径
@@ -52,6 +74,9 @@ async function* scanProjects(options = {}) {
   const projectsDir = options.projectsDir || path.join(os.homedir(), '.claude', 'projects');
 
   for await (const filePath of discoverJsonlFiles(projectsDir)) {
+    const dirPath = path.dirname(filePath);
+    const projectName = await getProjectName(dirPath);
+
     for await (const record of readJsonl(filePath)) {
       if (!shouldIncludeRecord(record.data)) continue;
       yield {
@@ -59,9 +84,10 @@ async function* scanProjects(options = {}) {
         _tokens: extractTokens(record.data.usage),
         _file: record.file,
         _line: record.line,
+        _decodedProject: projectName,
       };
     }
   }
 }
 
-module.exports = { scanProjects, discoverJsonlFiles };
+module.exports = { scanProjects, discoverJsonlFiles, getProjectName };
