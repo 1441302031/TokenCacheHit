@@ -1,8 +1,8 @@
 # STATE: Kscc Cache Stats Skill
 
 **Last updated:** 2026-04-03
-**Phase:** 03-output-cli
-**Status:** Phase 2 completed
+**Phase:** 04-skill-integration
+**Status:** Phase 3 completed
 
 ---
 
@@ -10,16 +10,16 @@
 
 **Core value:** 帮助用户快速定位缓存未命中的请求，优化 prompt 结构和缓存策略，降低 API 调用成本
 
-**Current focus:** Phase 2 complete — ready for Phase 3
+**Current focus:** Phase 3 complete — ready for Phase 4
 
 ---
 
 ## Current Position
 
 ```
-Phase: 02-analysis-storage
+Phase: 03-output-cli
 Status: Complete ✓
-Progress: [██████████████████░░] 2/4 phases
+Progress: [██████████████████████████] 3/4 phases
 ```
 
 ---
@@ -31,7 +31,7 @@ Progress: [██████████████████░░] 2/4 pha
 | Total v1 requirements | 14 |
 | Requirements mapped | 14 |
 | Phases planned | 2 |
-| Phases completed | 2 |
+| Phases completed | 3 |
 | Coverage | 100% |
 
 ---
@@ -59,10 +59,11 @@ Progress: [██████████████████░░] 2/4 pha
 
 ## Session Continuity
 
-**Next action:** `/gsd:discuss-phase 3` — 讨论 Phase 3 输出与 CLI，或 `/gsd:plan-phase 3` 直接规划
+**Next action:** `/gsd:plan-phase 4` — 规划 Phase 4 Skill 集成
 
 **Phase 1 completed:** reader.js + filter.js + scanner.js，24/24 测试通过
 **Phase 2 completed:** analyzer.js + store.js + analyze.js，67/67 测试通过
+**Phase 3 completed:** formatter.js + cli.js + command.js + bin/cache-stats.js，118/118 测试通过
 
 **已实现模块：**
 - src/reader.js — 流式 JSONL 读取
@@ -71,6 +72,10 @@ Progress: [██████████████████░░] 2/4 pha
 - src/analyzer.js — 筛选 + 聚合 + 命中率 + 成本估算
 - src/store.js — 本地 JSON 缓存
 - src/analyze.js — 顶层管道入口
+- src/formatter.js — CJK 宽度表格 + JSON 输出
+- src/cli.js — 参数解析
+- src/command.js — 命令编排
+- bin/cache-stats.js — CLI 入口
 
 **Phase 2 scope:** FILT-01, FILT-02, FILT-03, STAT-01, STAT-02, STAT-03, STOR-01
 **Phase 2 goal:** 用户可以按项目、日期、模型筛选数据并查看缓存命中率和成本节省
