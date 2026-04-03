@@ -51,7 +51,9 @@
   1. User can view cache stats in a terminal table with proper alignment (including Chinese character width handling)
   2. User can pipe output as machine-readable JSON using the --json flag
   3. User can run the tool with no arguments and immediately see a global overview summary of cache performance
-**Plans**: TBD
+**Plans**: 2 plans
+- [ ] 03-output-cli-01-PLAN.md — Formatter 模块（CJK 宽度表格 + JSON 输出 + 颜色）
+- [ ] 03-output-cli-02-PLAN.md — CLI 入口 + Command 编排（参数解析 + 自动概览模式）
 **UI hint**: yes
 
 ### Phase 4: Skill Integration
@@ -70,7 +72,7 @@
 |-------|----------------|--------|-----------|
 | 1. Data Parsing Engine | 2/2 | Complete | 2026-04-03 |
 | 2. Analysis & Storage | 3/3 | Complete | 2026-04-03 |
-| 3. Output & CLI | 0/0 | Not started | - |
+| 3. Output & CLI | 0/2 | Planned | - |
 | 4. Skill Integration | 0/0 | Not started | - |
 
 ## Requirement Coverage
